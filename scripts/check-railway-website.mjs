@@ -6,6 +6,7 @@ const [output, base = "https://florianhoffarth.com"] = process.argv.slice(2);
 assert.ok(output, "Specify the built website directory.");
 const expected = [
   ["/", "index.html", "text/html"],
+  ["/en/", "en/index.html", "text/html"],
   ["/impressum.html", "impressum.html", "text/html"],
   ["/datenschutz.html", "datenschutz.html", "text/html"],
   ["/styles.css", "styles.css", "text/css"],

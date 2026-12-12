@@ -29,9 +29,10 @@ jobs:
       - name: Prepare allowlisted publication directory
         shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/personal-site/assets"
+          mkdir -p "$RUNNER_TEMP/personal-site/assets" "$RUNNER_TEMP/personal-site/en"
           cp index.html impressum.html datenschutz.html styles.css "$RUNNER_TEMP/personal-site/"
           cp assets/portrait.png "$RUNNER_TEMP/personal-site/assets/portrait.png"
+          cp en/index.html "$RUNNER_TEMP/personal-site/en/index.html"
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
