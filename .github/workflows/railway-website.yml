@@ -1,0 +1,81 @@
+name: Deploy personal website to Railway
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: personal-website-railway-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      RAILWAY_PROJECT: 6a8439da-9661-4423-90cc-bff9520932b0
+      RAILWAY_ENVIRONMENT: f5bec345-a136-4210-863a-e9a5881dc073
+      RAILWAY_SERVICE: d869bf09-e06e-48b4-b332-1dc9f3838b97
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '22.23.2'
+          package-manager-cache: false
+      - name: Build the static Railway output
+        run: node scripts/build-railway-website.mjs "$RUNNER_TEMP/railway-website"
+      - name: Install Railway CLI
+        run: npm install --global @railway/cli@5.81.1 --no-audit --no-fund
+      - name: Deploy and wait for the static release
+        id: deploy
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        shell: bash
+        run: |
+          main_sha=$(git ls-remote origin refs/heads/main | cut -f 1)
+          if [[ "$main_sha" != "$GITHUB_SHA" ]]; then
+            echo "A newer main commit is available."
+            exit 0
+          fi
+          : "${RAILWAY_TOKEN:?Set the Railway production project token in GitHub Actions secrets}"
+
+          railway_target=(--project "$RAILWAY_PROJECT" --environment "$RAILWAY_ENVIRONMENT" --service "$RAILWAY_SERVICE")
+          queued=$(railway up "$RUNNER_TEMP/railway-website" --path-as-root --no-gitignore --website "${railway_target[@]}" \
+            --detach --json --message "GitHub $GITHUB_SHA")
+          id=$(jq -er '.deploymentId' <<<"$queued")
+          echo "Railway deployment: $id for commit $GITHUB_SHA"
+          for attempt in {1..48}; do
+            latest=$(railway deployment list "${railway_target[@]}" --json --limit 5)
+            release=$(jq -c --arg id "$id" '.[] | select(.id == $id)' <<<"$latest")
+            status=$(jq -r '.status' <<<"$release")
+            case "$status" in
+              SUCCESS)
+                jq -e '.meta.website.runtime == "static"' <<<"$release" >/dev/null
+                echo "verified=true" >> "$GITHUB_OUTPUT"
+                exit 0
+                ;;
+              FAILED|CRASHED|CANCELED|CANCELLED|REMOVED|SKIPPED)
+                echo "Deployment $id ended with $status."
+                exit 1
+                ;;
+            esac
+            sleep 10
+          done
+          echo "Timed out waiting for $id."
+          exit 1
+      - name: Verify the served release and both redirects
+        if: steps.deploy.outputs.verified == 'true'
+        shell: bash
+        run: |
+          for attempt in {1..5}; do
+            if node scripts/check-railway-website.mjs "$RUNNER_TEMP/railway-website"; then
+              exit 0
+            fi
+            sleep 6
+          done
+          exit 1
