@@ -64,14 +64,6 @@ p, ul { margin: 0; }
 .underline { font-size: 15px; border-bottom: 1px solid var(--rule-2); padding-bottom: 3px; }
 .underline:hover { border-bottom-color: var(--accent); }
 
-.path {
-  margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--rule);
-  display: flex; flex-wrap: wrap; gap: 8px 12px;
-  font-size: 13px; line-height: 1.5; color: var(--muted);
-}
-.path .arrow { color: #C3CCD8; }
-.path-step { display: contents; }
-
 /* Sections */
 main.wrap { padding-bottom: 120px; }
 .section { margin-top: 104px; }
@@ -162,8 +154,6 @@ body > footer { border-top: 1px solid var(--rule); }
   .lede { margin-top: 20px; }
   .hero-nav { margin-top: 24px; }
   .hero-photo { flex-basis: 112px; width: 112px; height: 140px; }
-  .path { margin-top: 24px; padding-top: 16px; }
-  .path-step { display: inline-flex; align-items: baseline; gap: 12px; white-space: nowrap; }
   .section, .section + .section { margin-top: 72px; }
   #experience { margin-top: 40px; }
   .roles { gap: 48px; }
