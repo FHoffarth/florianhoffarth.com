@@ -10,8 +10,9 @@ und trennt sie von den verbleibenden offenen Prüfpunkten am Live-System.
 - **Anbieter- und Postanschrift:** Florian Hoffarth, Ringstr. 48, 64807 Dieburg,
   Deutschland, ist zur Veröffentlichung freigegeben und in Impressum sowie
   Datenschutzerklärung eingetragen.
-- **Kontakt:** Die bereits veröffentlichte E-Mail-Adresse
-  `florian.hoffarth1981@gmail.com` ist in beiden Legal-Seiten angegeben.
+- **Kontakt:** Die aktuelle E-Mail-Adresse `hello@florianhoffarth.com` steht
+  auf beiden Startseiten sowie im Impressum und in der Datenschutzerklärung.
+  Die Zustellung wurde am 13.12.2026 per Testmail bestätigt.
 - **Art der Website:** Persönliches berufliches Profil und Evidence Layer ohne Shop,
   SaaS-Angebot, Arbeitgeberfunktion, journalistisch-redaktionellen Nachrichtendienst,
   Registrierung, Werbung oder Kontaktformular. Es werden keine nicht belegten
@@ -77,7 +78,6 @@ Stand 2026-09-05, geprüft über HTTP gegen die Produktionsdomain:
   gesetzt und sind nicht frei konfigurierbar; eine dokumentierte Bewertung steht aus.
 - **Live-Verhalten:** Netzwerkverkehr, Cookies, Web Storage und Konsolenausgaben
   wurden am Website-Code geprüft, nicht erneut auf der Produktions-URL.
-- **Zustellung der Kontaktadresse:** nicht geprüft; es wurde keine E-Mail versendet.
 
 ## Blocker
 
